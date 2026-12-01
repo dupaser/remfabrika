@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ремфабрика — ремонт квартир под ключ по готовым дизайнам</title>
+  <meta name="description" content="Выберите готовый интерьер и комплектацию ремонта квартиры. Соберите конфигурацию для предварительного расчёта.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ремфабрика — ремонт по готовым дизайнам">
+  <meta property="og:description" content="Три интерьера, три комплектации и предварительный расчёт по вашей квартире.">
+  <meta name="theme-color" content="#f7f5ef">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header wrap">
+    <a class="brand" href="#" aria-label="Ремфабрика, на главную"><span class="mark" aria-hidden="true"></span>РЕМФАБРИКА</a>
+    <nav aria-label="Основная навигация">
+      <a href="#interiors">Интерьеры</a><a href="#packages">Комплектации</a><a href="#process">Как это работает</a>
+    </nav>
+    <a class="header-cta" href="#configure">Запросить расчёт <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Ремонт квартир под ключ</p>
+        <h1 id="headline">Выберите интерьер.<br>Не занимайтесь ремонтом.</h1>
+        <p class="intro">Три готовых дизайна и три комплектации. Стоимость и дату готовности согласуем до начала работ, после проверки квартиры.</p>
+        <a class="button" href="#interiors">Выбрать интерьер <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-image"><img src="assets/hero.webp" alt="Кухня-гостиная с оливковыми фасадами, дубовым полом и светлым диваном" width="993" height="671" fetchpriority="high"><figcaption>«Природный» <span>Визуализация концепции</span></figcaption></figure>
+    </section>
+    <section class="section wrap" id="interiors" aria-labelledby="interiors-title">
+      <div class="section-head"><h2 id="interiors-title">Три готовых интерьера</h2><p>Выберите палитру и фактуры. Сравните, как они выглядят в кухне-гостиной типовой квартиры.</p></div>
+      <div class="interior-panel">
+        <figure><img id="interior-image" src="assets/light.webp" alt="Светлая кухня-гостиная со светлым дубом и бежевой мебелью" width="720" height="720" loading="lazy"><figcaption>Визуализация концепции</figcaption></figure>
+        <div class="interior-copy">
+          <fieldset class="choices" id="interior-choices"><legend>Дизайн</legend></fieldset>
+          <div class="interior-description"><h3 id="interior-name">Светлый</h3><p id="interior-description"></p><div id="swatches" class="swatches" aria-hidden="true"></div></div>
+          <a class="text-link" href="#packages">Выбрать комплектацию <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section packages" id="packages" aria-labelledby="packages-title">
+      <div class="wrap"><div class="section-head"><h2 id="packages-title">Насколько готовой будет квартира?</h2><p>Выберите чистовую отделку, добавьте мебель и технику или дополните интерьер текстилем и декором.</p></div>
+      <fieldset class="package-grid" id="package-choices"><legend class="sr-only">Комплектация</legend></fieldset>
+      <p class="caption">Визуализации концепции. Точный состав работ и оснащения согласуется при расчёте.</p></div>
+    </section>
+    <section class="section wrap process" id="process" aria-labelledby="process-title">
+      <div class="section-head"><h2 id="process-title">От выбора до готовой квартиры</h2><p>Готовые сочетания материалов и мебели упрощают выбор. Весь согласованный объём ведёт один подрядчик.</p></div>
+      <ol>
+        <li><h3>Выбираете</h3><p>Интерьер и комплектацию под ваши задачи.</p></li>
+        <li><h3>Согласовываем</h3><p>После предварительного расчёта и проверки квартиры согласуем смету и дату готовности.</p></li>
+        <li><h3>Получаете</h3><p>После подписания договора подрядчик организует ремонт. Вы принимаете квартиру по согласованному перечню работ.</p></li>
+      </ol>
+    </section>
+    <section class="section configure" id="configure" aria-labelledby="configure-title">
+      <div class="wrap configure-grid">
+        <div><h2 id="configure-title">Соберите свою квартиру</h2><p class="form-intro">Укажите параметры объекта. Они помогут подготовить предварительный расчёт.</p>
+          <div class="summary" aria-live="polite"><h3>Ваша конфигурация</h3><p id="configuration-summary"></p><p class="summary-note">Итоговые стоимость и срок согласуются после проверки объекта.</p></div>
+        </div>
+        <form id="request-form">
+          <div class="fields">
+            <label>Дизайн<select name="interior" id="interior-select" required></select></label>
+            <label>Комплектация<select name="package" id="package-select" required></select></label>
+            <label>Площадь, м²<input name="area" type="number" step="any" inputmode="decimal" required placeholder="Например, 45"></label>
+            <label>Тип квартиры<select name="type" required><option value="">Выберите</option><option>Студия</option><option>1-комнатная</option><option>2-комнатная</option><option>3-комнатная</option><option>Другой вариант</option></select></label>
+            <label>Исходное состояние<select name="condition" required><option value="">Выберите</option><option>Без отделки</option><option>Предчистовая отделка</option><option>Другое</option><option>Не знаю</option></select></label>
+            <label>Город или ЖК <small>необязательно</small><input name="location" maxlength="160" placeholder="Например, название ЖК"></label>
+          </div>
+          <div id="contact-fields" hidden>
+            <label>Контакт для связи<input name="contact" maxlength="160" placeholder="Телефон или электронная почта"></label>
+            <label class="consent"><input name="consent" type="checkbox"><span>Соглашаюсь на обработку контактных данных для ответа на заявку. <a id="privacy-link">Политика обработки данных</a></span></label>
+          </div>
+          <p class="form-note" id="form-note">Сейчас доступна демонстрация. Скачайте конфигурацию, чтобы сохранить свой выбор.</p>
+          <button class="button" id="request-button" type="submit">Скачать конфигурацию <span aria-hidden="true">↓</span></button>
+          <p class="form-status" id="form-status" role="status"></p>
+          <noscript>Для конфигуратора понадобится JavaScript.</noscript>
+        </form>
+      </div>
+    </section>
+    <section class="section wrap faq" aria-labelledby="faq-title"><h2 id="faq-title">Частые вопросы</h2><div>
+      <details><summary>Когда я узнаю точную цену?</summary><p>После расчёта и технической проверки квартиры. Итоговая стоимость относится к согласованному объёму работ и оснащения.</p></details>
+      <details><summary>Для каких квартир подходит ремонт?</summary><p>Концепция рассчитана прежде всего на типовые квартиры в новостройках. Возможность ремонта зависит от планировки и исходного состояния.</p></details>
+      <details><summary>Можно ли изменить готовый дизайн?</summary><p>Стандартная комплектация предполагает один из трёх готовых дизайнов. Индивидуальное проектирование в неё не входит.</p></details>
+      <details><summary>Можно выбрать ремонт без мебели?</summary><p>Да, для этого предусмотрена комплектация «Отделка». Кухня, мебель и техника предусмотрены в двух старших комплектациях.</p></details>
+      <details><summary>Когда будет готова квартира?</summary><p>Дата готовности согласуется после расчёта и проверки объекта и закрепляется договором.</p></details>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="brand" href="#" aria-label="Ремфабрика, наверх"><span class="mark" aria-hidden="true"></span>РЕМФАБРИКА</a><p>Концепция готового ремонта квартир</p><a href="#configure">К расчёту ↑</a></div></footer>
+</body>
+</html>
+
